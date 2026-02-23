@@ -48,6 +48,11 @@ jobs:
     needs: check   # Jalankan hanya jika job "check" sukses
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
 
+    # Environment ini wajib agar deploy-pages bisa mengakses site Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     permissions:
       contents: read
       pages: write
@@ -66,5 +71,5 @@ jobs:
           path: '.'   # Root repo = file statis (index.html)
 
       - name: Deploy ke GitHub Pages
-        id: deploy
+        id: deployment
         uses: actions/deploy-pages@v4
